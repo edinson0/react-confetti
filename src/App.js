@@ -1,25 +1,18 @@
-import logo from './logo.svg';
-import './App.css';
-
-function App() {
+import { useState } from 'react';
+import Confetti from 'react-confetti'
+import {useWindowSize} from 'react-use'
+export default function App() {
+  const { width, height } = useWindowSize();
+  const [showConfetti, setShowConfetti] = useState(false);
+  
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{display: 'flex', alignItems: 'center', flexDirection: 'column', justifyContent: 'center', height: '95vh'}}>
+      {showConfetti && <Confetti width={width} height={height} numberOfPieces={100} initialVelocityX={10} />}
+      <button onClick={() => {
+        setShowConfetti(!showConfetti)
+      }}>
+        {showConfetti ? 'Ocultar Confetti' : 'Congratulations! 🎉'}
+      </button>
     </div>
-  );
+  )
 }
-
-export default App;
